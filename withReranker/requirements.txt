@@ -1,0 +1,16 @@
+# RAG + Reranker + ReAct SEC Filing Q&A (withReranker PRD)
+langchain>=1.2
+langchain-community>=0.4
+langchain-core>=1.2
+langchain-text-splitters>=1.1
+langchain-ollama>=1.0
+langchain-openai>=0.2
+langchain-classic>=1.0
+faiss-cpu>=1.13
+beautifulsoup4>=4.14
+langsmith>=0.7
+tqdm
+# SerpAPI for web search and director (LinkedIn) search
+google-search-results>=2.4
+# Reranker (HuggingFace cross-encoder via sentence-transformers)
+sentence-transformers>=3.0

@@ -1,0 +1,15 @@
+Formatted summary of instruction.md updates:
+
+1. **get_document – SEC EDGAR Headers**
+   - Specified that the SEC EDGAR source requires all requests to include a valid `User-Agent` header (and `Accept-Encoding` optionally).
+   - The implementation must support a configurable User-Agent/header via the loader (e.g., using `header_template` with `WebBaseLoader`) to ensure all requests to sec.gov are compliant.
+
+2. **build_index – Chunk Batching and Parallelization**
+   - Mandated that embedding for document chunks be performed in batches, with a configurable batch size (default: 50).
+   - Optionally allowed parallel embedding of batches using a thread pool (configurable worker count); batches are processed concurrently, but results are combined in order before building the FAISS index.
+   - Required the PRD to explicitly state batch size configuration, worker/thread count (or clarify that parallelism is optional), and support sequential embedding when workers ≤ 1. Progress reporting (e.g., with tqdm) is optional.
+
+3. **PRD: Assumptions & Constraints**
+   - The Assumptions & Constraints section in the PRD must state:
+     - That all requests to SEC EDGAR must include a configurable User-Agent/header (for `get_document`).
+     - That the index building (`build_index`) includes batching (batch size) and may include optional parallelism (worker count).
